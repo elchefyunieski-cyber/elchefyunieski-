@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Chef Yunieski | Menú Digital</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(180deg, #000000, #1a1a1a);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      color: #ff4d00;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .menu {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .menu h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .section-title {
+      margin: 30px 0 15px;
+      font-size: 1.5rem;
+      color: #ff4d00;
+    }
+
+    .item {
+      background: #1c1c1c;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .item:hover {
+      transform: scale(1.02);
+      background: #262626;
+    }
+
+    .item h3 {
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin-top: 5px;
+    }
+
+    .price {
+      color: #ff4d00;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      opacity: 0.6;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>El Chef Yunieski</h1>
+  <p>Nuestro Menú Digital</p>
+</header>
+
+<section class="menu">
+  <h2>Menú</h2>
+
+  <div class="item" onclick="pedir('Arroz Frito Especial')">
+    <h3>Arroz Frito Especial <span class="price">700 CUP</span></h3>
+    <div class="desc">Contiene pollo, jamón, salchicha y vegetales</div>
+  </div>
+
+  <div class="item" onclick="pedir('Arroz Congris con Lomo de Cerdo Ahumado')">
+    <h3>Arroz Congris con Lomo de Cerdo Ahumado <span class="price">1100 CUP</span></h3>
+    <div class="desc">Acompañado con pepino y boniato hervido</div>
+  </div>
+
+  <div class="item" onclick="pedir('Arroz Congris con Albóndigas de Res')">
+    <h3>Arroz Congris con Albóndigas de Res <span class="price">1000 CUP</span></h3>
+    <div class="desc">Acompañado con pepino y boniato hervido</div>
+  </div>
+
+  <div class="item" onclick="pedir('Arroz Congris con Ropa Vieja de Res')">
+    <h3>Arroz Congris con Ropa Vieja de Res <span class="price">1200 CUP</span></h3>
+    <div class="desc">Acompañado con pepino y boniato hervido</div>
+  </div>
+
+  <div class="item" onclick="pedir('Arroz Congris con Muslo de Pollo Asado')">
+    <h3>Arroz Congris con Muslo de Pollo Asado <span class="price">1100 CUP</span></h3>
+    <div class="desc">Acompañado con pepino y boniato hervido</div>
+  </div>
+
+  <div class="section-title">Pastas</div>
+
+  <div class="item" onclick="pedir('Spaghetti con Queso Blanco')">
+    <h3>Spaghetti con Queso Blanco <span class="price">550 CUP</span></h3>
+  </div>
+
+  <div class="item" onclick="pedir('Spaghetti con Queso Parmesano')">
+    <h3>Spaghetti con Queso Parmesano <span class="price">600 CUP</span></h3>
+  </div>
+
+  <div class="item" onclick="pedir('Agregar Jamón a Spaghetti')">
+    <h3>Agregado de Jamón <span class="price">+100 CUP</span></h3>
+  </div>
+
+  <div class="section-title">Postres</div>
+
+  <div class="item" onclick="pedir('Pote de Helado 340ML')">
+    <h3>Pote de Helado 340ML <span class="price">500 CUP</span></h3>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 El Chef Yunieski
+</footer>
+
+<script>
+  function pedir(producto) {
+    let mensaje = encodeURIComponent('Hola, quiero pedir: ' + producto);
+
+    let numeros = ['5359617749', '5352633723'];
+
+    // Obtener último índice usado
+    let index = localStorage.getItem('turnoWhatsApp');
+    index = index ? parseInt(index) : 0;
+
+    // Seleccionar número
+    let numero = numeros[index];
+
+    // Alternar para el próximo pedido
+    let nextIndex = (index + 1) % numeros.length;
+    localStorage.setItem('turnoWhatsApp', nextIndex);
+
+    let url = `https://wa.me/${numero}?text=${mensaje}`;
+
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
